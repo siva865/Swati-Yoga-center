@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 const Classes = () => {
   const [country, setCountry] = useState('');
   const [forms, setForms] = useState({});
+  const [faceYogaType, setFaceYogaType] = useState('group');
 
   const handleCountryChange = (e) => {
     setCountry(e.target.value);
@@ -26,10 +27,17 @@ const Classes = () => {
     const priceMap = {
       group: country === 'india' ? '₹4000/month' : '£45/month',
       private: country === 'india' ? '₹10000 for 12 sessions' : '£120 for 12 sessions / £15 per session',
-      prenatal: country === 'india' ? '₹10000 for 12 sessions' : '£120 for 12 sessions / £15 per session',
+      prenatal: country === 'india' ? '₹12000 for 12 sessions' : '£120 for 12 sessions / £15 per session',
+      faceyoga: faceYogaType === 'group'
+        ? (country === 'india' ? '₹2400/month (8 classes)' : '£24/month (8 classes)')
+        : (country === 'india' ? '₹600 per class (8 classes/month)' : '£10 per class (8 classes/month)'),
     };
 
-    const message = `Hello Swati, I am interested in the ${type} yoga classes.\nName: ${data.name}\nEmail: ${data.email}\nCountry: ${country}\nSelected Plan: ${priceMap[type]}`;
+    const selectedPlan = type === 'faceyoga'
+      ? `Face Yoga - ${faceYogaType === 'group' ? 'Group Class' : 'Personal Class'}`
+      : `${type} yoga classes`;
+
+    const message = `Hello Swati, I am interested in the ${selectedPlan}.\nName: ${data.name}\nEmail: ${data.email}\nCountry: ${country}\nSelected Plan: ${priceMap[type]}`;
     const encoded = encodeURIComponent(message);
     window.open(`https://wa.me/447447850496?text=${encoded}`, '_blank');
   };
@@ -177,7 +185,7 @@ const Classes = () => {
           <>
             <p><strong>Schedule:</strong> 3 sessions/week, flexible timing</p>
           </>,
-          country === 'india' ? '₹10000 for 12 sessions' : '£120 for 12 sessions / £15 per session'
+          country === 'india' ? '₹12000 for 12 sessions' : '£120 for 12 sessions / £15 per session'
         )}
 
         {/* Pre/Post Natal */}
@@ -192,8 +200,76 @@ const Classes = () => {
           <>
             <p><strong>Schedule:</strong> 3 sessions/week</p>
           </>,
-          country === 'india' ? '₹10000 for 12 sessions' : '£120 for 12 sessions / £15 per session'
+          country === 'india' ? '₹12000 for 12 sessions' : '£120 for 12 sessions / £15 per session'
         )}
+
+        {/* Face Yoga */}
+        <div style={sharedStyles.card}>
+          <h3 style={sharedStyles.title}>Face Yoga</h3>
+
+          <div style={{ marginBottom: '10px' }}>
+            <p style={{ margin: '5px 0', color: '#444' }}>
+              Specialized face yoga practices.
+            </p>
+            <p style={{ margin: '5px 0', color: '#444' }}>
+              Improve facial flexibility and relaxation.
+            </p>
+            <p style={{ margin: '5px 0', color: '#444' }}>
+              Learn guided face yoga techniques.
+            </p>
+          </div>
+
+          <div style={{ marginBottom: '15px' }}>
+            <label style={sharedStyles.label}>Select Class Type:</label>
+            <select
+              value={faceYogaType}
+              onChange={(e) => setFaceYogaType(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '10px',
+                marginTop: '8px',
+                borderRadius: '6px',
+                border: '1px solid #ccc'
+              }}
+            >
+              <option value="group">Group Class (8 classes/month)</option>
+              <option value="personal">Personal Class (8 classes/month)</option>
+            </select>
+          </div>
+
+          <p style={{ fontWeight: 'bold', marginBottom: '12px' }}>
+            {country
+              ? faceYogaType === 'group'
+                ? country === 'india' ? '₹2400/month (8 classes)' : '£24/month (8 classes)'
+                : country === 'india' ? '₹600 per class (8 classes/month)' : '£10 per class (8 classes/month)'
+              : 'Select country to view pricing'}
+          </p>
+
+          {country && (
+            <div>
+              <input
+                type="text"
+                placeholder="Your Name"
+                value={forms.faceyoga?.name || ''}
+                onChange={(e) => handleInputChange('faceyoga', 'name', e.target.value)}
+                style={sharedStyles.input}
+              />
+              <input
+                type="email"
+                placeholder="Your Email"
+                value={forms.faceyoga?.email || ''}
+                onChange={(e) => handleInputChange('faceyoga', 'email', e.target.value)}
+                style={sharedStyles.input}
+              />
+              <button
+                style={sharedStyles.button}
+                onClick={() => handleSubmit('faceyoga')}
+              >
+                Join via WhatsApp
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
