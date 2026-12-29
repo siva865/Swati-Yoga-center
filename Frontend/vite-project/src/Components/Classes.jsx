@@ -27,7 +27,7 @@ const Classes = () => {
     const priceMap = {
       group: country === 'india' ? '₹4000/month' : '£45/month',
       private: country === 'india' ? '₹10000 for 12 sessions' : '£120 for 12 sessions / £15 per session',
-      prenatal: country === 'india' ? '₹12000 for 12 sessions' : '£120 for 12 sessions / £15 per session',
+      prenatal: country === 'india' ? '₹12000 for 12 sessions' : '£150 for 12 sessions / £15 per session',
       faceyoga: faceYogaType === 'group'
         ? (country === 'india' ? '₹2400/month (8 classes)' : '£24/month (8 classes)')
         : (country === 'india' ? '₹600 per class (8 classes/month)' : '£10 per class (8 classes/month)'),
@@ -200,7 +200,7 @@ const Classes = () => {
           <>
             <p><strong>Schedule:</strong> 3 sessions/week</p>
           </>,
-          country === 'india' ? '₹12000 for 12 sessions' : '£120 for 12 sessions / £15 per session'
+          country === 'india' ? '₹12000 for 12 sessions' : '£150 for 12 sessions / £15 per session'
         )}
 
         {/* Face Yoga */}
